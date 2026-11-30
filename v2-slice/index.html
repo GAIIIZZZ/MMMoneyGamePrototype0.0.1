@@ -117,10 +117,95 @@ button:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
 .rc{border:4px solid var(--ink);border-radius:20px;padding:16px 20px;color:var(--ink);transform:rotateX(90deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
 .rc.in{transform:none}
 .rc small{font-size:18px}.rc b{font:600 36px Mitr;display:block}
+
+/* setup mode: scene blurred behind, game UI hidden */
+#stage.setup #scene{filter:blur(4px) brightness(.55) saturate(1.1)}
+#stage.setup #top,#stage.setup #nb,#stage.setup .hot,#stage.cover #top,#stage.cover #nb,#stage.cover .hot{display:none}
+#scene{transition:filter .5s}
+/* cover */
+#cover{position:absolute;inset:0;display:none}
+#stage.cover #cover{display:block}
+#stage.cover #scene{filter:none}
+#sign{position:absolute;left:1210px;top:150px;width:660px;padding:26px 34px 30px;background:#2B1E4A;border:6px solid var(--ink);border-radius:26px;box-shadow:0 0 0 6px #FFB54755,0 0 60px #FFB54788,12px 14px 0 #0d0819;text-align:center;transform:rotate(-2deg)}
+#sign h1{margin:0;font:700 72px/1.1 Mitr;color:var(--amber);text-shadow:0 0 18px #FFB547AA}
+#sign p{margin:8px 0 0;color:#FFF4E2;font-size:24px}
+#coverbtns{position:absolute;left:1290px;top:470px;display:flex;flex-direction:column;gap:18px;width:540px}
+.big{font:600 34px Mitr;border:4px solid var(--ink);border-radius:20px;padding:18px 26px;background:var(--amber);color:var(--ink);box-shadow:0 7px 0 var(--ink);text-align:left}
+.big small{display:block;font:400 19px Anuphan}
+.big.ghost{background:#FFF8EC}
+.big:disabled{opacity:.55;cursor:not-allowed}
+/* creation clipboard */
+#setup{position:absolute;inset:0;display:none}
+#stage.setup #setup{display:block}
+#board{position:absolute;left:250px;top:40px;width:1420px;height:1010px;background:#B97A55;border:6px solid var(--ink);border-radius:30px;box-shadow:16px 18px 0 #0d0819;padding:44px 28px 24px}
+#clip{position:absolute;left:50%;top:-30px;transform:translateX(-50%);width:260px;height:62px;background:#9AA0B0;border:5px solid var(--ink);border-radius:16px}
+#clip::after{content:'';position:absolute;left:90px;top:-22px;width:70px;height:34px;border:6px solid var(--ink);border-bottom:0;border-radius:30px 30px 0 0}
+#sheet{width:100%;height:100%;background:var(--paper);border:4px solid var(--ink);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+#steps{display:flex;gap:10px;padding:18px 26px 12px;align-items:center;border-bottom:3px dashed #D9C7A8}
+.stp{font:500 20px Mitr;padding:6px 16px;border-radius:999px;background:#EFE3CF;color:#6A5E78}
+.stp.on{background:var(--ink);color:#fff}.stp.done{background:#CDEFD8;color:#1F6B43}
+#steps .sp{flex:1}
+.dice{font:500 18px Mitr;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px 14px;box-shadow:0 3px 0 var(--ink);display:inline-flex;gap:8px;align-items:center}
+#sbody{flex:1;display:flex;gap:26px;padding:14px 26px;min-height:0}
+#prev{width:330px;flex:none;display:flex;flex-direction:column;gap:14px}
+#prevcard{background:#2B1E4A;border:4px solid var(--ink);border-radius:20px;height:360px;position:relative;overflow:hidden}
+#idcard{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:14px 16px;font-size:18px;line-height:1.55;box-shadow:0 4px 0 var(--ink)}
+#idcard b{font:600 26px Mitr;display:block}
+#form{flex:1;overflow:auto;padding-right:8px;display:flex;flex-direction:column;gap:11px}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.lab{font:500 20px Mitr;min-width:120px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{font:500 18px Mitr;border:3px solid var(--ink);border-radius:12px;padding:6px 14px;background:#fff;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--amber);box-shadow:inset 0 -4px 0 #0002}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+input.tx{font:500 20px Mitr;border:3px solid var(--ink);border-radius:12px;padding:6px 12px;width:200px;background:#fff;color:var(--ink)}
+input.num{width:130px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cc{text-align:left;border:3px solid var(--ink);border-radius:14px;padding:5px 12px;background:#fff;color:var(--ink)}
+.cc b{font:600 19px Mitr;display:block}.cc span{font-size:15px;color:#5A5066}
+.cc[aria-pressed=true]{background:#FFE066;box-shadow:inset 0 -4px 0 #0002}
+.cc:disabled{opacity:.35;cursor:not-allowed}
+.habs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.habs button{font:500 16px Mitr;border:3px solid var(--ink);border-radius:12px;padding:4px 6px;background:#fff;color:var(--ink)}
+.habs button[aria-pressed=true]{background:#B7E4C7}
+#habinfo{background:#FFF1D6;border:2px dashed #C9A86A;border-radius:12px;padding:8px 14px;font-size:17px;line-height:1.45;min-height:52px}
+.looks{display:flex;gap:10px}
+.looks button{width:56px;height:56px;border:3px solid var(--ink);border-radius:14px;background:#2B1E4A;padding:0;overflow:hidden}
+.looks button[aria-pressed=true]{outline:5px solid var(--amber);outline-offset:2px}
+.opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.opt button{text-align:left;border:4px solid var(--ink);border-radius:18px;padding:16px 18px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.opt button b{font:600 26px Mitr;display:block}.opt button span{font-size:17px}
+.opt button[aria-pressed=true]{background:#FFE066}
+#sfoot{display:flex;justify-content:space-between;align-items:center;padding:14px 26px;border-top:3px dashed #D9C7A8}
+.nav{font:600 24px Mitr;border:4px solid var(--ink);border-radius:16px;padding:10px 26px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.nav.go{background:var(--amber)}
+.startc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.sc{border:5px solid var(--ink);border-radius:22px;padding:22px;min-height:260px;box-shadow:8px 9px 0 #0003;transform:rotateY(90deg);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.sc.in{transform:none}
+.sc .tag{font:500 17px Mitr;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 12px}
+.sc h3{font:600 34px Mitr;margin:12px 0 6px}
+.sc p{font-size:19px;margin:0 0 10px;line-height:1.5}
+.sc .fx{font:600 20px Mitr}
+/* plan + tax panels */
+.panel{display:flex;flex-direction:column;gap:10px}
+.panel[hidden]{display:none}
+.pl{border-bottom:2px dashed #D9C7A8;padding-bottom:9px}
+.pl .t{display:flex;justify-content:space-between;align-items:baseline;font:500 19px Mitr}
+.pl .t b{font:600 21px Mitr}
+.pl .seg button{font-size:16px;padding:4px 10px;border-width:2px}
+.pl input[type=range]{width:100%;accent-color:#E5484D}
+.lot{display:flex;gap:14px;font-size:16px;align-items:center;flex-wrap:wrap}
+.lot button{width:30px;height:30px;border:2px solid var(--ink);border-radius:8px;background:#fff;font:600 18px Mitr;padding:0}
+.tx-t{width:100%;border-collapse:collapse;font-size:18px}
+.tx-t td{padding:5px 0;border-bottom:1px solid #E6D8BE}
+.tx-t td:last-child{text-align:right;font:500 19px Mitr}
+.tx-t tr.sum td{border-top:3px solid var(--ink);font-weight:600}
+.dd{display:flex;gap:8px;align-items:center;font-size:17px}
+.note{background:#FFF1D6;border:2px dashed #C9A86A;border-radius:12px;padding:10px 12px;font-size:17px;line-height:1.5}
 </style>
 </head>
 <body>
-<div id="stage" class="firstmonth">
+<div id="stage">
 
 <svg id="scene" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
   <defs>
@@ -261,27 +346,8 @@ button:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
   <path d="M990 700h56l-8 86h-40Z" fill="#C97B5A" stroke="#1A1426" stroke-width="4"/>
   <path d="M1018 700 Q980 640 990 600 M1018 700 Q1030 630 1060 615 M1018 700 Q1012 650 1022 590" fill="none" stroke="#3F8F5F" stroke-width="12" stroke-linecap="round"/>
 
-  <!-- character: มายด์ -->
-  <g class="breathe">
-    <ellipse cx="545" cy="770" rx="56" ry="10" fill="#1A1426" opacity=".25"/>
-    <path d="M515 690 l-6 74 h28 l4 -60 l6 60 h28 l-6 -74Z" fill="#3A3F6B" stroke="#1A1426" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M505 764h34M551 764h34" stroke="#1A1426" stroke-width="8" stroke-linecap="round"/>
-    <path d="M490 600 Q545 560 600 600 L606 700 H484Z" fill="#7FC7A6" stroke="#1A1426" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M580 610 Q596 660 590 700 H606 L600 600Z" fill="#5FA886"/>
-    <path d="M492 606 Q470 650 486 690" fill="none" stroke="#1A1426" stroke-width="18" stroke-linecap="round"/>
-    <path d="M492 606 Q470 650 486 690" fill="none" stroke="#7FC7A6" stroke-width="11" stroke-linecap="round"/>
-    <circle cx="486" cy="694" r="9" fill="#F2C29B" stroke="#1A1426" stroke-width="3"/>
-    <path d="M598 606 Q624 646 610 686" fill="none" stroke="#1A1426" stroke-width="18" stroke-linecap="round"/>
-    <path d="M598 606 Q624 646 610 686" fill="none" stroke="#7FC7A6" stroke-width="11" stroke-linecap="round"/>
-    <circle cx="610" cy="690" r="9" fill="#F2C29B" stroke="#1A1426" stroke-width="3"/>
-    <rect x="532" y="566" width="26" height="24" fill="#F2C29B" stroke="#1A1426" stroke-width="3"/>
-    <circle cx="545" cy="526" r="46" fill="#F2C29B" stroke="#1A1426" stroke-width="4"/>
-    <path d="M497 534 Q492 474 545 472 Q600 474 594 534 Q588 506 560 500 Q530 516 504 512Z" fill="#3B2A2A" stroke="#1A1426" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M498 532 q-6 24 6 34 M592 532 q6 24 -6 34" fill="none" stroke="#3B2A2A" stroke-width="10" stroke-linecap="round"/>
-    <ellipse cx="528" cy="530" rx="4" ry="6" fill="#1A1426"/><ellipse cx="562" cy="530" rx="4" ry="6" fill="#1A1426"/>
-    <circle cx="518" cy="546" r="7" fill="#F49A8C" opacity=".6"/><circle cx="572" cy="546" r="7" fill="#F49A8C" opacity=".6"/>
-    <path d="M536 550 Q545 558 554 550" fill="none" stroke="#1A1426" stroke-width="3.5" stroke-linecap="round"/>
-  </g>
+  <!-- character (drawn by JS from creation choices) -->
+  <g id="mind" class="breathe"></g>
 
   <!-- ground floor -->
   <rect x="110" y="800" width="1020" height="20" fill="#C97A86" stroke="#1A1426" stroke-width="4"/>
@@ -338,7 +404,7 @@ button:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
   <button id="monthbtn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFB547" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="mlabel">มกราคม 2563 · เดือน 1/12</span></button>
   <span style="flex:1"></span>
   <span class="chip"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#FFB547" stroke="#1A1426" stroke-width="3"/><path d="M14 8v12M10 11h6a2 2 0 0 1 0 4h-4a2 2 0 0 0 0 4h6" fill="none" stroke="#1A1426" stroke-width="2"/></svg><span><small>เงินสด</small><br><b id="cash">29,850</b></span></span>
-  <span class="chip"><small>สุขภาพ</small><span class="bar"><i style="width:80%"></i></span><b style="font-size:24px">80</b></span>
+  <span class="chip"><small>สุขภาพ</small><span class="bar"><i id="healthbar" style="width:80%"></i></span><b style="font-size:24px" id="healthv">80</b></span>
   <span class="chip"><small>เครดิต</small><b style="font-size:24px">ดี</b><button class="qm" aria-label="เครดิตคืออะไร">?</button></span>
   <span class="chip" id="goal"><small>เป้า: เงินสำรอง 6 เดือน</small><span class="bar"><i id="goalbar" style="width:12%"></i></span><b style="font-size:22px" id="goalpct">12%</b></span>
 </div>
@@ -347,17 +413,18 @@ button:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
 <div id="nb">
   <div id="rings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div id="tabs" role="tablist">
-    <button role="tab" aria-selected="true">เรื่องเดือนนี้<span class="cnt" id="tabcnt">2</span></button>
-    <button role="tab" aria-selected="false">แผนเงิน</button>
-    <button role="tab" aria-selected="false">ภาษี</button>
+    <button role="tab" data-t="who" aria-selected="true">เรื่องเดือนนี้<span class="cnt" id="tabcnt">2</span></button>
+    <button role="tab" data-t="plan" aria-selected="false">แผนเงิน</button>
+    <button role="tab" data-t="tax" aria-selected="false">ภาษี</button>
   </div>
   <div id="nbin">
-    <div class="hand" style="font-size:34px">ใครมาหาเดือนนี้</div>
-    <div id="list"></div>
+    <div id="p-who" class="panel"><div class="hand" style="font-size:34px">ใครมาหาเดือนนี้</div><div id="list"></div></div>
+    <div id="p-plan" class="panel" hidden></div>
+    <div id="p-tax" class="panel" hidden></div>
     <div id="forecast">
       <div class="hand" style="font-size:28px">ถ้าใช้ตามแผนเดือนนี้</div>
       <div id="fbar"><i style="flex:7308;background:#E5484D"></i><i style="flex:5292;background:#FFB547"></i><i style="flex:1628;background:#B48CFF"></i><i style="flex:15622;background:#7FC7A6"></i></div>
-      <div style="display:flex;justify-content:space-between;font-size:17px;flex-wrap:wrap;gap:4px 12px"><span>■ กินอยู่ 7,308</span><span>■ บิล 5,292</span><span>■ ส่วนตัว 1,628</span></div>
+      <div id="flab" style="display:flex;font-size:16px;flex-wrap:wrap;gap:4px 14px"></div>
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px"><span class="hand" style="font-size:28px">คาดว่าเหลือ</span><b style="font:700 40px Mitr;color:#2F8F5B" id="left">15,622</b></div>
     </div>
     <button id="endbtn" disabled>จบเดือน · ตอบอีก 2 เรื่องก่อน</button>
@@ -437,95 +504,348 @@ button:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
   </div>
 </div>
 
+
+<!-- cover -->
+<div id="cover">
+  <div id="sign"><h1>ชีวิตนี้เงินไปไหน</h1><p>ลองใช้ชีวิตเดือนต่อเดือน แล้วดูว่าเงินไหลไปไหน</p></div>
+  <div id="coverbtns">
+    <button class="big" id="newlife">เริ่มชีวิตใหม่<small>สร้างตัวละคร เลือกเองหรือสุ่มก็ได้</small></button>
+    <button class="big ghost" id="quick">เริ่มเร็ว (สุ่มทั้งหมด)<small>ข้ามไปเล่นเดือนแรกเลย</small></button>
+    <button class="big ghost" disabled>เล่นต่อ<small>ยังไม่มีชีวิตที่บันทึกไว้</small></button>
+  </div>
+</div>
+
+<!-- character creation clipboard -->
+<div id="setup" role="dialog" aria-modal="true" aria-label="สร้างตัวละคร">
+  <div id="board"><div id="clip"></div>
+    <div id="sheet">
+      <div id="steps"><span class="stp" data-s="0">1 ตั้งค่าโลก</span><span class="stp" data-s="1">2 คุณคือใคร</span><span class="stp" data-s="2">3 จุดเริ่มชีวิต</span><span class="sp"></span><button class="dice" id="rndall">สุ่มทั้งหมด</button></div>
+      <div id="sbody">
+        <div id="prev"><div id="prevcard"><svg id="prevsvg" width="324" height="354" viewBox="380 400 330 380" aria-hidden="true"></svg></div><div id="idcard"></div><div id="hint2"></div></div>
+        <div id="form"></div>
+      </div>
+      <div id="sfoot"><button class="nav" id="back">ย้อนกลับ</button><span id="shint" style="font-size:18px;color:#6A5E78"></span><button class="nav go" id="next">ต่อไป</button></div>
+    </div>
+  </div>
+</div>
 </div>
 <script>
-const $=s=>document.querySelector(s), stage=$('#stage');
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], stage=$('#stage');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
 addEventListener('resize',fit);fit();
 
-const S={cash:29850,left:15622,month:1,answered:{boss:true},tips:{}};
-const people=[
- {id:'land',name:'ป้าแดง · เจ้าของหอ',txt:'บิลเดือนนี้ จะจ่ายแบบไหน?',col:'#3A6EA5',body:'#E5484D',hair:'#4A4A55'},
- {id:'mom',name:'แม่',txt:'ทักแชทมาเรื่องส่งเงินบ้าน',col:'#7FC7A6',body:'#FFB547',hair:'#6B4A3A'},
- {id:'boss',name:'พี่หน่อง · หัวหน้า',txt:'ชวนทำ OT เสาร์นี้ · รับแล้ว',col:'#8C5A9E',body:'#2B1E4A',hair:'#1A1426'}];
-const fmt=n=>n.toLocaleString('en-US');
-function portrait(p){return `<svg width="58" height="58" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="${p.col}"/><circle cx="24" cy="56" r="20" fill="${p.body}"/><circle cx="24" cy="23" r="11" fill="#F2C29B" stroke="#1A1426" stroke-width="2"/><path d="M12 23 Q12 9 24 9 Q36 9 36 23 Q32 15 24 15 Q16 15 12 23Z" fill="${p.hair}"/></svg>`}
-function render(){
- const todo=people.filter(p=>!S.answered[p.id]).length;
- $('#list').innerHTML=people.map(p=>`<button class="who" data-p="${p.id}" style="margin-bottom:12px${S.answered[p.id]?';opacity:.7':''}">${portrait(p)}<span style="flex:1"><b>${p.name}</b><span class="s">${p.txt}</span></span><span class="stamp ${S.answered[p.id]?'done">ตอบแล้ว':'todo">ยังไม่ตอบ'}</span></button>`).join('');
- $('#tabcnt').textContent=todo;$('#tabcnt').style.display=todo?'':'none';
- const b=$('#endbtn');b.disabled=!!todo;b.classList.toggle('ready',!todo);b.textContent=todo?`จบเดือน · ตอบอีก ${todo} เรื่องก่อน`:'จบเดือน  ⏎';
- $('#cash').textContent=fmt(S.cash);$('#left').textContent=fmt(S.left);
- $('#phbadge').style.display=S.answered.mom?'none':'';
- document.querySelectorAll('.who').forEach(el=>el.onclick=()=>open(el.dataset.p));
+/* ---------- data (careers + habits from v1) ---------- */
+const CAREERS={
+ hs:{n:'นักเรียนมัธยม',age:[12,18],inc:'none',work:null,lv:[['น้อย',1500,3000],['กลาง',3000,5000],['มาก',5000,10000]],unit:'ค่าขนม',def:3000},
+ uni:{n:'นักศึกษา',age:[18,24],inc:'402',work:'พาร์ทไทม์',lv:[['น้อย',4000,7000],['กลาง',7000,12000],['มาก',12000,20000]],unit:'ค่าขนม + พาร์ทไทม์',def:8000,rate:60},
+ office:{n:'พนักงานออฟฟิศ',age:[22,60],inc:'401',ss:1,work:'OT',lv:[['Junior',15000,30000],['Mid',30000,60000],['Senior',60000,100000],['Manager',100000,200000]],def:18000,rate:120},
+ rider:{n:'ไรเดอร์',age:[18,60],inc:'402',work:'รับงานเพิ่ม',lv:[['พาร์ทไทม์',6000,12000],['เต็มเวลา',12000,25000],['ตัวท็อป',25000,40000]],def:15000,rate:90},
+ lecturer:{n:'อาจารย์มหาลัย',age:[28,60],inc:'401',ss:1,work:'สอนพิเศษ',lv:[['อาจารย์',25000,40000],['ผศ.',35000,55000],['รศ.',50000,75000],['ศ.',70000,100000]],def:30000,rate:400},
+ freelance:{n:'ฟรีแลนซ์',age:[18,60],inc:'402',work:'รับงานเพิ่ม',lv:[['มือใหม่',5000,20000],['มีลูกค้าประจำ',20000,50000],['ระดับโปร',50000,150000]],def:20000,rate:250},
+ merchant:{n:'พ่อค้าแม่ค้า',age:[18,60],inc:'408',work:'ขายเพิ่ม',lv:[['แผงตลาดนัด',15000,40000],['ร้านออนไลน์',40000,150000],['มีหน้าร้าน',150000,500000]],unit:'ยอดขาย',def:25000,rate:150},
+ investor:{n:'นักลงทุนเต็มตัว',age:[25,60],inc:'404',work:null,lv:[['0.5-2 ล้าน',500000,2000000],['2-10 ล้าน',2000000,10000000],['10-50 ล้าน',10000000,50000000]],unit:'ขนาดพอร์ต',def:1000000}};
+const HABITS={
+ gacha:['ติดเกมกาชา','บางครั้งมีคนขอซื้อไอดีเกม ได้เงินก้อน','เติมเกมเดือนละ 500-1,500 บาท'],
+ saver:['เก็บเงินเก่ง','ตั้งออมอัตโนมัติ 15% ตั้งแต่เริ่ม','ปฏิเสธนัดเพื่อนบ่อย พลาดงานเสริมที่เพื่อนชวน'],
+ travel:['สายเที่ยว','เที่ยวแล้วสุขภาพฟื้น +6 ถึง +10','เพื่อนชวนเที่ยวทุก 3 เดือน ทริปละ 10-18% ของรายได้'],
+ hustle:['ขยันหางานเสริม','รายได้จากงานเพิ่มมากกว่าคนอื่น 30%','ทำงานเพิ่มแล้วสุขภาพลดเร็วกว่า 30%'],
+ shop:['สายช้อป','รู้โค้ดส่วนลด ของใช้จำเป็นถูกลง 5%','ซื้อของจุกจิกเดือนละ 1,000-2,000 บาท'],
+ food:['สายกิน','รับรีวิวร้านอาหาร ได้เงินเสริม (ต้องยื่นภาษี)','ค่ากินเกินงบเดือนละ 1,000-1,500 บาท'],
+ lucky:['สายมู เสี่ยงโชค','ทำบุญผ่าน e-Donation ลดหย่อนภาษีได้','ซื้อหวยงวดละ 2 ใบเป็นค่าเริ่มต้น'],
+ healthy:['สายเฮลท์ตี้','เริ่มเกมสุขภาพ 90 ป่วยน้อยกว่าคนอื่น','ค่าอาหารคลีนเดือนละ 1,000-1,500 บาท'],
+ tech:['สายเทคโนโลยี','ขายเครื่องเก่าได้คืน 30-50%','อยากได้มือถือใหม่ทุกปี 15,000-35,000 บาท'],
+ news:['สายอ่านข่าว','เห็นข่าวมากกว่า มีป้ายเตือนข่าวลือ','ตลาดร่วงทีไร การ์ดชวนขายหุ้นโผล่บ่อย'],
+ guru:['สายเชื่อกูรู','บางครั้งได้ข่าววงในที่เป็นเรื่องจริง','เจอข่าวปลอมและเพจปั่นหุ้นบ่อยกว่า'],
+ grateful:['สายกตัญญู','ลดหย่อนภาษีค่าเลี้ยงดูพ่อแม่ได้','ส่งเงินให้พ่อแม่อย่างน้อยเดือนละ 2,000'],
+ idol:['สายติ่ง','รับหิ้วของ ได้เงินเสริม (ต้องยื่นภาษี)','ซื้อบัตรคอนเสิร์ตและของสะสม'],
+ brand:['สายแบรนด์เนม','ของบางชิ้นราคาขึ้น ขายต่อได้กำไร','ซื้อของแบรนด์เนมราคาสูง มักต้องผ่อน'],
+ loan:['สายสินเชื่อออนไลน์','เงินไม่พอเมื่อไหร่ กู้แอปได้ทันที','ดอกเบี้ยแพงราว 25% ต่อปี หนี้พอกง่าย'],
+ haggle:['สายต่อรองเก่ง','ของในการ์ดเหตุการณ์ถูกลง 10-25%','รายได้จากงานเพิ่มน้อยกว่าคนอื่น 20%'],
+ pet:['สายรักสัตว์','รับฝากเลี้ยงสัตว์ ได้เงินเสริม','ค่าเลี้ยงสัตว์เดือนละ 800']};
+const WEALTH={poor:['ลำบาก',3000],mid:['ปานกลาง',12000],rich:['มีอันจะกิน',40000],vrich:['รวย',150000]};
+const RELS={single:'โสด',dating:'มีแฟน',living:'อยู่ด้วยกัน',married:'แต่งงานแล้ว'};
+const NAMES={f:['มายด์','ฝน','แพรว','มิ้นท์','ปอ','น้ำ'],m:['ต้น','บอส','ภูมิ','กัน','เจ','ฟิว'],x:['ปลื้ม','จูน','ซัน','บีม']};
+const LOOKS=[
+ {hair:'bob',hc:'#3B2A2A',skin:'#F2C29B',shirt:'#7FC7A6',sh:'#5FA886',pants:'#3A3F6B'},
+ {hair:'short',hc:'#1A1426',skin:'#E0A979',shirt:'#5B8BD8',sh:'#476FB3',pants:'#2B2340'},
+ {hair:'long',hc:'#6B3A2A',skin:'#F6D2B4',shirt:'#FF8FA3',sh:'#E06F86',pants:'#3A3F6B'},
+ {hair:'spiky',hc:'#2A1E3A',skin:'#C98B63',shirt:'#FFB547',sh:'#E0952A',pants:'#2E4A3F'},
+ {hair:'bun',hc:'#4A4A55',skin:'#F2C29B',shirt:'#B48CFF',sh:'#9370E0',pants:'#2B2340'},
+ {hair:'pony',hc:'#8A4B2A',skin:'#E8B48E',shirt:'#E5484D',sh:'#C0373C',pants:'#3A3F6B'}];
+// starting-life pool (from the GDD idea: draw 2, reroll allowed). house = housing card (max one)
+const START=[
+ {id:'kys',tag:'หนี้ติดตัว',c:'#FFD9CF',t:'หนี้ กยศ.',p:'เรียนจบมาพร้อมหนี้ กยศ. ต้องผ่อนทุกเดือน',fx:'บิล +1,500 / เดือน',bill:1500},
+ {id:'inherit',tag:'เงินก้อน',c:'#CDEFD8',t:'ได้มรดกจากยาย',p:'ยายทิ้งเงินไว้ให้ก้อนหนึ่ง จะเก็บหรือจะใช้ก็ได้',fx:'เงินสด +50,000',cash:50000},
+ {id:'home',tag:'ที่อยู่',c:'#DCE7FF',t:'อยู่บ้านพ่อแม่',p:'ไม่ต้องจ่ายค่าห้อง แต่ช่วยค่าบ้าน',fx:'ไม่มีค่าห้อง · ช่วยบ้าน 3,000 / เดือน',house:1,bills:4200},
+ {id:'dorm',tag:'ที่อยู่',c:'#DCE7FF',t:'เช่าหอใกล้ที่ทำงาน',p:'ห้องเล็กแต่เดินทางสะดวก',fx:'ค่าห้อง 4,032 + น้ำไฟ 1,260',house:1,bills:5292},
+ {id:'move',tag:'ที่อยู่',c:'#DCE7FF',t:'เพิ่งย้ายเข้ากรุงเทพ',p:'ต้องจ่ายค่ามัดจำห้องล่วงหน้า 2 เดือน',fx:'เงินสด −8,064 · ค่าห้อง 5,292 / เดือน',house:1,bills:5292,cash:-8064},
+ {id:'phone',tag:'หนี้ติดตัว',c:'#FFD9CF',t:'ผ่อนมือถือค้าง 8 งวด',p:'ผ่อน 0% แต่ยังเหลืออีกหลายงวด',fx:'บิล +1,290 / เดือน',bill:1290},
+ {id:'kid',tag:'เงินก้อน',c:'#CDEFD8',t:'เงินเก็บจากตอนเด็ก',p:'กระปุกตั้งแต่ประถม รวมแล้วไม่น้อย',fx:'เงินสด +15,000',cash:15000},
+ {id:'eldest',tag:'ครอบครัว',c:'#FFF1C9',t:'เป็นลูกคนโต',p:'ต้องช่วยส่งน้องเรียนทุกเดือน',fx:'บิล +2,000 / เดือน',bill:2000},
+ {id:'app',tag:'หนี้ติดตัว',c:'#FFD9CF',t:'เคยกู้แอปเงินด่วน',p:'หนี้ 12,000 ดอกเบี้ยราว 25% ต่อปี',fx:'บิล +1,100 / เดือน',bill:1100},
+ {id:'bike',tag:'ของติดตัว',c:'#E6DDFF',t:'มีมอเตอร์ไซค์แล้ว',p:'ไม่ต้องจ่ายวิน ค่าเดินทางลดลง',fx:'ค่ากินอยู่ −800 / เดือน',daily:-800},
+ {id:'zero',tag:'เงินก้อน',c:'#EFE3CF',t:'ไม่มีอะไรเลย',p:'เริ่มจากศูนย์จริงๆ ไม่มีเงินสำรองติดตัว',fx:'เงินตั้งต้น = 0',zero:1},
+ {id:'pdebt',tag:'ครอบครัว',c:'#FFF1C9',t:'พ่อแม่มีหนี้',p:'แม่จะทักมาขอให้ช่วยบ่อยขึ้น',fx:'แม่ทักมาขอเงินบ่อยขึ้น',momx:1},
+ {id:'ins',tag:'ของติดตัว',c:'#E6DDFF',t:'ที่ทำงานมีประกันสุขภาพ',p:'ป่วยเมื่อไหร่ ค่ารักษาถูกลงมาก',fx:'ค่ารักษาลด 70%'},
+ {id:'bond',tag:'เงินก้อน',c:'#CDEFD8',t:'มีสลากออมสินจากญาติ',p:'ญาติซื้อเก็บไว้ให้ตั้งแต่เด็ก',fx:'เงินฝาก +10,000',dep:10000}];
+
+/* ---------- character drawing ---------- */
+function mindSVG(L,mood){
+ const hairFront={
+  bob:`<path d="M497 534 Q492 474 545 472 Q600 474 594 534 Q588 506 560 500 Q530 516 504 512Z" fill="${L.hc}" stroke="#1A1426" stroke-width="4" stroke-linejoin="round"/><path d="M498 532 q-6 24 6 34 M592 532 q6 24 -6 34" fill="none" stroke="${L.hc}" stroke-width="10" stroke-linecap="round"/>`,
+  short:`<path d="M499 528 Q494 476 545 474 Q596 476 591 528 Q584 498 545 494 Q506 498 499 528Z" fill="${L.hc}" stroke="#1A1426" stroke-width="4" stroke-linejoin="round"/>`,
+  long:`<path d="M500 522 Q498 478 545 476 Q592 478 590 522 Q560 498 530 504 Q512 508 500 522Z" fill="${L.hc}" stroke="#1A1426" stroke-width="4" stroke-linejoin="round"/>`,
+  spiky:`<path d="M497 526 L498 488 L514 498 L522 470 L538 490 L550 464 L562 488 L578 470 L584 496 L594 490 L593 526 Q568 500 545 500 Q520 500 497 526Z" fill="${L.hc}" stroke="#1A1426" stroke-width="4" stroke-linejoin="round"/>`,
+  bun:`<circle cx="545" cy="468" r="20" fill="${L.hc}" stroke="#1A1426" stroke-width="4"/><path d="M499 528 Q494 476 545 474 Q596 476 591 528 Q584 498 545 494 Q506 498 499 528Z" fill="${L.hc}" stroke="#1A1426" stroke-width="4" stroke-linejoin="round"/>`,
+  pony:`<path d="M499 528 Q494 476 545 474 Q596 476 591 528 Q584 498 545 494 Q506 498 499 528Z" fill="${L.hc}" stroke="#1A1426" stroke-width="4" stroke-linejoin="round"/>`};
+ const back={long:`<path d="M492 520 Q486 468 545 466 Q604 468 598 520 L606 612 Q575 604 545 606 Q515 604 484 612Z" fill="${L.hc}" stroke="#1A1426" stroke-width="4" stroke-linejoin="round"/>`,
+  pony:`<path d="M588 500 Q636 516 616 596 Q604 566 586 532Z" fill="${L.hc}" stroke="#1A1426" stroke-width="4" stroke-linejoin="round"/>`}[L.hair]||'';
+ const mouth={happy:'M536 550 Q545 558 554 550',ok:'M537 552 H553',worry:'M536 557 Q545 549 554 557'}[mood||'happy'];
+ const arm=(d)=>`<path d="${d}" fill="none" stroke="#1A1426" stroke-width="18" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${L.shirt}" stroke-width="11" stroke-linecap="round"/>`;
+ return `<ellipse cx="545" cy="770" rx="56" ry="10" fill="#1A1426" opacity=".25"/>
+ <path d="M515 690 l-6 74 h28 l4 -60 l6 60 h28 l-6 -74Z" fill="${L.pants}" stroke="#1A1426" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M505 764h34M551 764h34" stroke="#1A1426" stroke-width="8" stroke-linecap="round"/>
+ ${back}
+ <path d="M490 600 Q545 560 600 600 L606 700 H484Z" fill="${L.shirt}" stroke="#1A1426" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M580 610 Q596 660 590 700 H606 L600 600Z" fill="${L.sh}"/>
+ ${arm('M492 606 Q470 650 486 690')}<circle cx="486" cy="694" r="9" fill="${L.skin}" stroke="#1A1426" stroke-width="3"/>
+ ${arm('M598 606 Q624 646 610 686')}<circle cx="610" cy="690" r="9" fill="${L.skin}" stroke="#1A1426" stroke-width="3"/>
+ <rect x="532" y="566" width="26" height="24" fill="${L.skin}" stroke="#1A1426" stroke-width="3"/>
+ <circle cx="545" cy="526" r="46" fill="${L.skin}" stroke="#1A1426" stroke-width="4"/>
+ ${hairFront[L.hair]}
+ <ellipse cx="528" cy="530" rx="4" ry="6" fill="#1A1426"/><ellipse cx="562" cy="530" rx="4" ry="6" fill="#1A1426"/>
+ ${mood==='worry'?'<path d="M518 514 l14 -4 M572 514 l-14 -4" stroke="#1A1426" stroke-width="3.5" stroke-linecap="round"/>':''}
+ <circle cx="518" cy="546" r="7" fill="#F49A8C" opacity=".6"/><circle cx="572" cy="546" r="7" fill="#F49A8C" opacity=".6"/>
+ <path d="${mouth}" fill="none" stroke="#1A1426" stroke-width="3.5" stroke-linecap="round"/>`;
 }
+const prevBg=`<rect x="380" y="400" width="330" height="380" fill="#F3C9A7"/><rect x="380" y="690" width="330" height="90" fill="#B97A55"/><path d="M380 690h330" stroke="#9A6143" stroke-width="5"/><rect x="620" y="440" width="80" height="250" rx="5" fill="#9A6143" stroke="#1A1426" stroke-width="4"/><circle cx="688" cy="570" r="6" fill="#FFB547" stroke="#1A1426" stroke-width="3"/>`;
+
+/* ---------- creation state ---------- */
+const CF={months:12,world:'real',hints:true,spoil:false,name:'มายด์',gender:'f',age:24,wealth:'mid',career:'office',lv:0,income:18000,rel:'single',look:0,habits:['shop'],start:['dorm','kys'],rerolls:2,habFocus:'shop'};
+let step=0;
+const okCareer=k=>CF.age>=CAREERS[k].age[0]&&CF.age<=CAREERS[k].age[1];
+function fixCF(){if(!okCareer(CF.career))CF.career=Object.keys(CAREERS).find(okCareer);const c=CAREERS[CF.career];if(CF.lv>=c.lv.length)CF.lv=0;if(CF.age<18&&!['single','dating'].includes(CF.rel))CF.rel='single'}
+function drawStart(){const pool=[...START].sort(()=>Math.random()-.5),out=[];for(const c of pool){if(out.length===2)break;if(c.house&&out.some(o=>o.house))continue;out.push(c)}CF.start=out.map(c=>c.id)}
+function randomAll(){CF.gender=rnd(['f','m','x']);CF.name=rnd(NAMES[CF.gender]);CF.age=12+Math.floor(Math.random()*49);CF.wealth=rnd(Object.keys(WEALTH));
+ CF.career=rnd(Object.keys(CAREERS).filter(okCareer));const c=CAREERS[CF.career];CF.lv=Math.floor(Math.random()*Math.min(2,c.lv.length));const l=c.lv[CF.lv];CF.income=Math.round((l[1]+Math.random()*(l[2]-l[1]))/500)*500;
+ CF.rel=rnd(CF.age<18?['single','dating']:Object.keys(RELS));CF.look=Math.floor(Math.random()*LOOKS.length);
+ CF.habits=Object.keys(HABITS).sort(()=>Math.random()-.5).slice(0,2+Math.floor(Math.random()*2));CF.habFocus=CF.habits[0];fixCF()}
+const seg=(k,opts,cur)=>`<div class="seg">${opts.map(([v,t,dis])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(v)===String(cur)}" ${dis?'disabled':''}>${t}</button>`).join('')}</div>`;
+function idcard(){const c=CAREERS[CF.career];
+ return `<b>${esc(CF.name)}</b>${CF.age} ปี · ${c.n} · ${RELS[CF.rel]}<br>ฐานะทางบ้าน${WEALTH[CF.wealth][0]}<br>${c.unit||'รายได้'} ${fmt(CF.income)} / เดือน<br><span style="color:#6A5E78">${CF.habits.map(h=>HABITS[h][0]).join(' · ')||'ยังไม่เลือกนิสัย'}</span>`}
+function renderSetup(){fixCF();
+ $$('.stp').forEach(e=>{const i=+e.dataset.s;e.className='stp'+(i===step?' on':i<step?' done':'')});
+ $('#prevsvg').innerHTML=prevBg+mindSVG(LOOKS[CF.look],'happy');$('#idcard').innerHTML=idcard();
+ $('#back').style.visibility=step?'visible':'hidden';$('#next').textContent=step===2?'เริ่มใช้ชีวิต':'ต่อไป';
+ $('#rndall').style.visibility=step===1?'visible':'hidden';
+ const f=$('#form');$('#hint2').innerHTML='';
+ if(step===0){$('#shint').textContent='ตั้งค่าครั้งเดียว เปลี่ยนไม่ได้ระหว่างเล่น';
+  f.innerHTML=`<div class="lab">เล่นนานแค่ไหน</div><div class="opt">${[[12,'12 เดือน','ประมาณ 20-30 นาที · แนะนำสำหรับครั้งแรก'],[24,'24 เดือน','เห็นผลการออมและลงทุนชัดขึ้น'],[36,'36 เดือน','ครบ 3 ปีจริง 2563-2565']].map(([v,t,d])=>`<button data-k="months" data-v="${v}" aria-pressed="${CF.months===v}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+  <div class="lab" style="margin-top:10px">โลกแบบไหน</div><div class="opt" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[['real','โลกจริง 2563-2565','โควิด ทองพุ่ง คริปโตขึ้นลง ตามที่เกิดขึ้นจริง'],['fake','โลกสมมติ','ราคาสุ่มจากความผันผวนจริง ไม่รู้อนาคตล่วงหน้า']].map(([v,t,d])=>`<button data-k="world" data-v="${v}" aria-pressed="${CF.world===v}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+  <div class="lab" style="margin-top:10px">ตัวช่วย</div>
+  <label class="dd"><input type="checkbox" data-c="hints" ${CF.hints?'checked':''} style="width:22px;height:22px"> แสดงลูกศรบอกผลใต้ตัวเลือก (เงิน ↑ สุขภาพ ↓)</label>
+  <label class="dd"><input type="checkbox" data-c="spoil" ${CF.spoil?'checked':''} style="width:22px;height:22px"> สปอยล์เหตุการณ์สำคัญบนปฏิทิน</label>`}
+ if(step===1){const c=CAREERS[CF.career];$('#shint').textContent='ทุกช่องมีผลกับเงินในเกม';
+  f.innerHTML=`<div class="row"><span class="lab">ชื่อเล่น</span><input class="tx" id="fname" maxlength="16" value="${esc(CF.name)}"><button class="dice" data-r="name">สุ่ม</button><span class="lab" style="min-width:0;margin-left:16px">เพศ</span>${seg('gender',[['f','หญิง'],['m','ชาย'],['x','ไม่ระบุ']],CF.gender)}</div>
+  <div class="row"><span class="lab">อายุ</span><input class="tx num" id="fage" type="number" min="12" max="60" value="${CF.age}"><button class="dice" data-r="age">สุ่ม</button><span class="lab" style="min-width:0;margin-left:16px">ฐานะทางบ้าน</span>${seg('wealth',Object.entries(WEALTH).map(([k,v])=>[k,v[0]]),CF.wealth)}</div>
+  <div class="row"><span class="lab">หน้าตา</span><div class="looks">${LOOKS.map((L,i)=>`<button data-k="look" data-v="${i}" aria-pressed="${CF.look===i}" aria-label="หน้าตาแบบที่ ${i+1}"><svg width="50" height="50" viewBox="485 455 120 120">${mindSVG(L,'happy')}</svg></button>`).join('')}</div></div>
+  <div class="row"><span class="lab">สถานะ</span>${seg('rel',Object.entries(RELS).map(([k,v])=>[k,v,CF.age<18&&!['single','dating'].includes(k)]),CF.rel)}</div>
+  <div class="row" style="justify-content:space-between"><span class="lab">อาชีพ</span><button class="dice" data-r="career" style="padding:3px 12px">สุ่มอาชีพ</button></div>
+  <div class="cards" style="grid-template-columns:repeat(4,minmax(0,1fr))">${Object.entries(CAREERS).map(([k,v])=>`<button class="cc" data-k="career" data-v="${k}" aria-pressed="${CF.career===k}" ${okCareer(k)?'':'disabled'}><b>${v.n}</b><span>อายุ ${v.age[0]}-${v.age[1]}</span></button>`).join('')}</div>
+  <div class="row"><span class="lab">${c.unit||'รายได้'}/เดือน</span><input class="tx num" id="finc" type="number" step="500" min="0" value="${CF.income}">${seg('lv',c.lv.map((l,i)=>[i,l[0]]),CF.lv)}</div>
+  <div class="row" style="justify-content:space-between"><span class="lab">นิสัย <span style="font:400 17px Anuphan">(เลือกได้ 3)</span></span><button class="dice" data-r="habits" style="padding:3px 12px">สุ่มนิสัย</button></div>
+  <div class="habs" style="grid-template-columns:repeat(6,minmax(0,1fr))">${Object.entries(HABITS).map(([k,h])=>`<button data-h="${k}" aria-pressed="${CF.habits.includes(k)}">${h[0]}</button>`).join('')}</div>
+`;
+  $('#hint2').innerHTML=`<div id="habinfo">${CF.habFocus?`<b style="font:600 18px Mitr">${HABITS[CF.habFocus][0]}</b> · <span style="color:#1F6B43">ข้อดี: ${HABITS[CF.habFocus][1]}</span> · <span style="color:#B23A3E">ข้อเสีย: ${HABITS[CF.habFocus][2]}</span>`:'เอาเมาส์ชี้นิสัยเพื่อดูข้อดีข้อเสีย'}</div>`;
+  $('#fname').oninput=e=>{CF.name=e.target.value||'ไม่มีชื่อ';$('#idcard').innerHTML=idcard()};
+  $('#fage').onchange=e=>{CF.age=Math.max(12,Math.min(60,+e.target.value||24));renderSetup()};
+  $('#finc').onchange=e=>{CF.income=Math.max(0,+e.target.value||0);$('#idcard').innerHTML=idcard()};
+  $$('.habs button').forEach(b=>{b.onmouseenter=b.onfocus=()=>{CF.habFocus=b.dataset.h;$('#habinfo').innerHTML=`<b style="font:600 18px Mitr">${HABITS[b.dataset.h][0]}</b> · <span style="color:#1F6B43">ข้อดี: ${HABITS[b.dataset.h][1]}</span> · <span style="color:#B23A3E">ข้อเสีย: ${HABITS[b.dataset.h][2]}</span>`};
+   b.onclick=()=>{const h=b.dataset.h,i=CF.habits.indexOf(h);if(i>=0)CF.habits.splice(i,1);else if(CF.habits.length<3)CF.habits.push(h);else{toast('เลือกได้สูงสุด 3 นิสัย');return}CF.habFocus=h;renderSetup()}});
+ }
+ if(step===2){$('#shint').textContent=`สุ่มใหม่ได้อีก ${CF.rerolls} ครั้ง`;
+  const cards=CF.start.map(id=>START.find(c=>c.id===id));
+  f.innerHTML=`<div style="font:600 40px Mitr;line-height:1.15">ชีวิตคุณเริ่มต้นแบบนี้</div><div style="font-size:19px;color:#5A5066">ชีวิตจริงเลือกจุดเริ่มไม่ได้ แต่เลือกทางเดินต่อได้</div>
+  <div class="startc">${cards.map(c=>`<div class="sc" style="background:${c.c}"><span class="tag">${c.tag}</span><h3>${c.t}</h3><p>${c.p}</p><div class="fx">${c.fx}</div></div>`).join('')}</div>
+  <div class="row"><button class="dice" id="reroll" ${CF.rerolls?'':'disabled'} style="font-size:22px;padding:10px 20px">สุ่มจุดเริ่มใหม่ (เหลือ ${CF.rerolls})</button><span style="font-size:18px;color:#5A5066">ถ้าไม่มีการ์ดที่อยู่ จะถือว่าเช่าหอ ค่าห้อง 5,292 / เดือน</span></div>
+  <div class="note">เงินตั้งต้นของคุณ: <b style="font:600 22px Mitr">${fmt(startCash())} บาท</b> (ฐานะทางบ้าน + เงินเดือน ม.ค. + การ์ด)</div>`;
+  setTimeout(()=>$$('.sc').forEach((e,i)=>setTimeout(()=>e.classList.add('in'),i*220)),30);
+  $('#reroll').onclick=()=>{if(!CF.rerolls)return;CF.rerolls--;drawStart();renderSetup()};
+ }
+ $$('#form [data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;let v=b.dataset.v;if(['months','look','lv'].includes(k))v=+v;CF[k]=v;
+  if(k==='career'||k==='lv'){const c=CAREERS[CF.career];if(k==='career')CF.lv=0;const l=c.lv[CF.lv];CF.income=k==='career'?c.def:Math.round((l[1]+l[2])/2/500)*500}
+  if(k==='gender'&&!NAMES.f.concat(NAMES.m,NAMES.x).includes(CF.name)){}renderSetup()});
+ $$('#form [data-c]').forEach(b=>b.onchange=()=>CF[b.dataset.c]=b.checked);
+ $$('#form [data-r]').forEach(b=>b.onclick=()=>{const r=b.dataset.r;
+  if(r==='name')CF.name=rnd(NAMES[CF.gender]);if(r==='age')CF.age=12+Math.floor(Math.random()*49);
+  if(r==='career'){CF.career=rnd(Object.keys(CAREERS).filter(okCareer));CF.lv=0;CF.income=CAREERS[CF.career].def}
+  if(r==='habits'){CF.habits=Object.keys(HABITS).sort(()=>Math.random()-.5).slice(0,3);CF.habFocus=CF.habits[0]}renderSetup()});
+}
+function startCash(){const cs=CF.start.map(id=>START.find(c=>c.id===id));if(cs.some(c=>c.zero))return incomeM();return WEALTH[CF.wealth][1]+incomeM()+cs.reduce((a,c)=>a+(c.cash||0),0)}
+function incomeM(){return CF.career==='investor'?Math.round(CF.income*.04/12):CF.income}
+$('#rndall').onclick=()=>{randomAll();renderSetup()};
+$('#back').onclick=()=>{if(step){step--;renderSetup()}};
+$('#next').onclick=()=>{if(step<2){step++;renderSetup();$('#form').scrollTop=0}else beginLife()};
+$('#newlife').onclick=()=>{stage.classList.remove('cover');stage.classList.add('setup');step=0;renderSetup()};
+$('#quick').onclick=()=>{randomAll();drawStart();stage.classList.remove('cover');beginLife()};
+
+/* ---------- game state ---------- */
+const S={month:1,answered:{},tips:{},plan:{life:.35,save:0,work:0,recov:'walk',lot:[0,0],bill:'auto'},health:80,dep:0,mom:0};
+let people=[];
+function econ(){const cs=CF.start.map(id=>START.find(c=>c.id===id));const house=cs.find(c=>c.house);
+ const bills=(house?house.bills:5292)+cs.reduce((a,c)=>a+(c.bill||0),0);
+ const inc=incomeM(), c=CAREERS[CF.career];
+ const daily=Math.max(2500,Math.round(Math.min(inc,60000)*.35/10)*10)+cs.reduce((a,c)=>a+(c.daily||0),0);
+ const extra=c.work?Math.round(S.plan.work*c.rate*(CF.habits.includes('hustle')?1.3:1)):0;
+ const personal=Math.round(inc*S.plan.life*.25/10)*10;
+ const other=S.plan.lot[0]*80+S.plan.lot[1]*80+({walk:0,physio:900,gym:2000}[S.plan.recov]);
+ const save=Math.round(inc*S.plan.save/10000)*100;
+ const left=inc+extra-daily-bills-personal-other-save-S.mom;
+ return{inc,extra,daily,bills,personal,other,save,left,house:house?house.id:'dorm'}}
+function beginLife(){stage.classList.remove('setup','cover');stage.classList.add('firstmonth');
+ const e0=econ();S.cash=startCash();S.dep=CF.start.includes('bond')?10000:0;S.health=CF.habits.includes('healthy')?90:80;
+ if(CF.habits.includes('saver'))S.plan.save=15;if(CF.habits.includes('lucky'))S.plan.lot=[1,1];
+ $('#mind').innerHTML=mindSVG(LOOKS[CF.look],'happy');
+ const home=econ().house==='home';
+ people=[];
+ if(!home)people.push({id:'land',name:'ป้าแดง · เจ้าของหอ',txt:'บิลเดือนนี้ จะจ่ายแบบไหน?',col:'#3A6EA5',body:'#E5484D',hair:'#4A4A55'});
+ people.push({id:'mom',name:'แม่',txt:CF.start.includes('pdebt')?'ทักมา ขอให้ช่วยค่าบ้านอีกแล้ว':'ทักแชทมาเรื่องส่งเงินบ้าน',col:'#7FC7A6',body:'#FFB547',hair:'#6B4A3A'});
+ const c=CAREERS[CF.career];
+ people.push({id:'boss',name:CF.career==='hs'||CF.career==='uni'?'ครูที่ปรึกษา':'พี่หน่อง · หัวหน้า',txt:CF.career==='hs'||CF.career==='uni'?'ชวนสมัครทุนเรียนดี · รับแล้ว':'ชวนทำ OT เสาร์นี้ · รับแล้ว',col:'#8C5A9E',body:'#2B1E4A',hair:'#1A1426'});
+ S.answered={boss:true};
+ $('#mlabel').textContent=`มกราคม 2563 · เดือน 1/${CF.months}`;
+ $('#healthv').textContent=S.health;$('#healthbar').style.width=S.health+'%';
+ render();
+ setTimeout(()=>tip('start',`ห้องของ${CF.name}`,`เดือนนี้มี ${people.filter(p=>!S.answered[p.id]).length} เรื่องรอคุณอยู่ ใครมาหาดูได้ที่สมุดโน้ตด้านขวา ของในห้องกดได้ ลองเอาเมาส์ชี้ดู`,1380,560,()=>{if(!home)setTimeout(()=>open('land'),500)}),700);
+}
+
+/* ---------- UI helpers ---------- */
+function portrait(p){return `<svg width="58" height="58" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="${p.col}"/><circle cx="24" cy="56" r="20" fill="${p.body}"/><circle cx="24" cy="23" r="11" fill="#F2C29B" stroke="#1A1426" stroke-width="2"/><path d="M12 23 Q12 9 24 9 Q36 9 36 23 Q32 15 24 15 Q16 15 12 23Z" fill="${p.hair}"/></svg>`}
 function show(ov){ov.classList.add('show');requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('vis')));const f=ov.querySelector('button');f&&setTimeout(()=>f.focus(),300)}
 function hide(ov){ov.classList.remove('vis');setTimeout(()=>ov.classList.remove('show'),300)}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 function pop(t,x,y){const e=document.createElement('div');e.className='pop';e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';stage.appendChild(e);setTimeout(()=>e.remove(),1400)}
 function tip(id,h,b,x,y,then){if(S.tips[id]){then&&then();return}S.tips[id]=1;const t=$('#tip');$('#tiph').textContent=h;$('#tipb').textContent=b;t.style.left=x+'px';t.style.top=y+'px';t.style.display='block';$('#tipok').focus();$('#tipok').onclick=()=>{t.style.display='none';then&&then()}}
+
+let tab='who';
+function render(){
+ const todo=people.filter(p=>!S.answered[p.id]).length, E=econ();
+ $('#list').innerHTML=people.map(p=>`<button class="who" data-p="${p.id}" style="margin-bottom:12px${S.answered[p.id]?';opacity:.7':''}">${portrait(p)}<span style="flex:1"><b>${p.name}</b><span class="s">${p.txt}</span></span><span class="stamp ${S.answered[p.id]?'done">ตอบแล้ว':'todo">ยังไม่ตอบ'}</span></button>`).join('');
+ $('#tabcnt').textContent=todo;$('#tabcnt').style.display=todo?'':'none';
+ const b=$('#endbtn');b.disabled=!!todo;b.classList.toggle('ready',!todo);b.textContent=todo?`จบเดือน · ตอบอีก ${todo} เรื่องก่อน`:'จบเดือน  ⏎';
+ $('#cash').textContent=fmt(S.cash);$('#left').textContent=(E.left<0?'−':'')+fmt(Math.abs(E.left));$('#left').style.color=E.left<0?'#C0373C':'#2F8F5B';
+ const segs=[[E.daily,'#E5484D','กินอยู่'],[E.bills,'#FFB547','บิล'],[E.personal,'#B48CFF','ส่วนตัว'],[E.other+S.mom,'#8E8AA0','อื่นๆ'],[E.save,'#5B8BD8','ออม'],[Math.max(0,E.left),'#7FC7A6','เหลือ']];
+ $('#fbar').innerHTML=segs.filter(s=>s[0]>0).map(s=>`<i style="flex:${s[0]};background:${s[1]}"></i>`).join('');
+ $('#flab').innerHTML=segs.slice(0,5).filter(s=>s[0]>0).map(s=>`<span><i style="display:inline-block;width:12px;height:12px;background:${s[1]};border:2px solid #1A1426;border-radius:3px;margin-right:5px"></i>${s[2]} ${fmt(s[0])}</span>`).join('');
+ $('#phbadge').style.display=S.answered.mom?'none':'';
+ const gpct=Math.min(100,Math.round((S.cash+S.dep)/(6*Math.max(E.daily+E.bills,1))*100));$('#goalbar').style.width=gpct+'%';$('#goalpct').textContent=gpct+'%';
+ $$('.who').forEach(el=>el.onclick=()=>open(el.dataset.p));
+ if(tab==='plan')renderPlan();if(tab==='tax')renderTax();
+}
+$$('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;$$('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ $('#p-who').hidden=tab!=='who';$('#p-plan').hidden=tab!=='plan';$('#p-tax').hidden=tab!=='tax';render();
+ if(tab==='plan')tip('plan','แผนเงิน','ตั้งครั้งเดียว ใช้ต่อทุกเดือนจนกว่าจะเปลี่ยน แถบสีด้านล่างบอกว่าเงินเดือนนี้จะไปไหน',880,330);
+ if(tab==='tax')tip('tax','ภาษีคืออะไร','ทุกคนที่มีรายได้ต้องยื่นภาษีปีละครั้ง (ม.ค.-มี.ค. ของปีถัดไป) ถึงจะไม่ต้องจ่ายสักบาทก็ตาม ตรงนี้คือการประมาณจากรายได้ตอนนี้',880,330)});
+function renderPlan(){const c=CAREERS[CF.career],E=econ(),P=S.plan,hp=Math.min(100,S.health+({walk:4,physio:7,gym:11}[P.recov])-Math.round(P.work/10));
+ $('#p-plan').innerHTML=`
+ <div class="pl"><div class="t"><span>ใช้จ่ายส่วนตัว (กิน เที่ยว ช้อป)</span><b>${fmt(E.personal)}</b></div>${seg('life',[[.1,'ประหยัด'],[.35,'พอดี'],[.6,'สบาย'],[.85,'จัดเต็ม']],P.life)}</div>
+ <div class="pl"><div class="t"><span>โอนเข้าเงินฝากทุกเดือน</span><b>${fmt(E.save)}</b></div>${seg('save',[[0,'ไม่ออม'],[10,'10%'],[15,'15%'],[20,'20%'],[30,'30%']],P.save)}</div>
+ ${c.work?`<div class="pl"><div class="t"><span>${c.work} ${P.work} ชม./เดือน</span><b>+${fmt(E.extra)}</b></div><input type="range" min="0" max="60" step="5" value="${P.work}" id="wk" aria-label="ชั่วโมงทำงานเพิ่ม"></div>`:''}
+ <div class="pl"><div class="t"><span>ฟื้นฟูสุขภาพ</span><b>สุขภาพ ${S.health} → ${hp}</b></div>${seg('recov',[['walk','เดิน/วิ่ง ฟรี'],['physio','นวดบำบัด 900'],['gym','ฟิตเนส 2,000']],P.recov)}</div>
+ <div class="pl"><div class="t"><span>สลากกินแบ่ง ใบละ 80</span><b>${fmt((P.lot[0]+P.lot[1])*80)}</b></div><div class="lot">${['งวด 16 ม.ค.','งวด 1 ก.พ.'].map((n,i)=>`<span>${n} <button data-lot="${i}" data-d="-1" aria-label="ลด">−</button> <b>${P.lot[i]}</b> <button data-lot="${i}" data-d="1" aria-label="เพิ่ม">+</button> ใบ</span>`).join('')}</div></div>
+ <div class="pl" style="border:0"><div class="t"><span>จ่ายบิล</span><button class="dice" id="toinv" style="font-size:16px;padding:4px 10px">ลงทุน → แอปหุ้นในโทรศัพท์</button></div>${seg('bill',[['auto','หักอัตโนมัติ'],['manual','จ่ายเอง']],P.bill)}</div>`;
+ $$('#p-plan [data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;P[k]=['life','save'].includes(k)?+b.dataset.v:b.dataset.v;render()});
+ const wk=$('#wk');if(wk)wk.oninput=e=>{P.work=+e.target.value;render();$('#wk').focus()};
+ $$('#p-plan [data-lot]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lot;P.lot[i]=Math.max(0,Math.min(10,P.lot[i]+ +b.dataset.d));render();if(P.lot[0]+P.lot[1]===1)tip('lotto','เกร็ดเรื่องเงิน','รางวัลที่ 1 มีโอกาส 1 ใน 1 ล้านต่อใบ โดยเฉลี่ยสลากจ่ายคืนราว 60% ของเงินที่ซื้อ',880,600)});
+ $('#toinv').onclick=()=>toast('แอปหุ้นในโทรศัพท์: มีในเวอร์ชันเต็ม (หุ้นไทย, S&P 500, ทอง, BTC)');
+}
+function pit(net){const B=[[150000,0],[300000,.05],[500000,.10],[750000,.15],[1000000,.20],[2000000,.25],[5000000,.30],[1e15,.35]];let t=0,lo=0;for(const[hi,r]of B){if(net>lo)t+=(Math.min(net,hi)-lo)*r;lo=hi}return t}
+function renderTax(){const c=CAREERS[CF.career],E=econ();
+ if(c.inc==='none'){$('#p-tax').innerHTML=`<div class="hand" style="font-size:30px">ภาษีปี 2563</div><div class="note">นักเรียนที่มีแต่ค่าขนมจากพ่อแม่ ไม่ถือเป็นเงินได้ ไม่ต้องยื่นภาษี แต่ถ้าเริ่มขายของหรือรับงาน ต้องเริ่มคิดเรื่องนี้</div>`;return}
+ if(c.inc==='404'){$('#p-tax').innerHTML=`<div class="hand" style="font-size:30px">ภาษีปี 2563</div><div class="note">เงินปันผลถูกหักภาษี ณ ที่จ่าย 10% ไว้แล้ว และกำไรจากขายหุ้นไทยไม่ต้องเสียภาษี ระบบเต็มคำนวณให้ในเวอร์ชันเต็ม</div>`;return}
+ const yr=(E.inc+E.extra)*12, expRate=c.inc==='408'?.6:.5, exp=c.inc==='408'?yr*.6:Math.min(100000,yr*.5);
+ const ss=c.ss?Math.min(750,Math.round(E.inc*.05))*12:0, ded=60000+ss, net=Math.max(0,yr-exp-ded), tax=Math.round(pit(net));
+ const must=yr>(c.inc==='401'?120000:60000);
+ $('#p-tax').innerHTML=`<div class="hand" style="font-size:30px">ภาษีเงินได้ปี 2563 (ประมาณ)</div>
+ <table class="tx-t"><tr><td>เงินได้ทั้งปี</td><td>${fmt(yr)}</td></tr>
+ <tr><td>หักค่าใช้จ่าย ${c.inc==='408'?'60%':'50% (ไม่เกิน 100,000)'}</td><td>−${fmt(exp)}</td></tr>
+ <tr><td>ลดหย่อนส่วนตัว</td><td>−60,000</td></tr>
+ ${ss?`<tr><td>ประกันสังคม</td><td>−${fmt(ss)}</td></tr>`:''}
+ <tr class="sum"><td>เงินได้สุทธิ</td><td>${fmt(net)}</td></tr>
+ <tr class="sum"><td>ภาษีที่ต้องจ่าย</td><td style="color:${tax?'#C0373C':'#2F8F5B'}">${fmt(tax)}</td></tr></table>
+ <div class="dd" style="color:#6A5E78">ลดหย่อนเพิ่มได้: SSF / RMF, ประกันสุขภาพ, e-Donation (ซื้อได้ในโทรศัพท์)</div>
+ <div class="note">${tax?`เงินได้สุทธิเกิน 150,000 ส่วนเกินเสียภาษีขั้นบันได 5% ขึ้นไป`:`เงินได้สุทธิไม่เกิน 150,000 ได้รับยกเว้นภาษี`} · ${must?'<b>ต้องยื่นแบบ</b> ':'ไม่ถึงเกณฑ์ต้องยื่น '}ช่วง ม.ค.-มี.ค. 2564</div>`;
+}
 function open(id){if(S.answered[id]&&id!=='boss'){toast('ตอบเรื่องนี้ไปแล้ว');return}
- if(id==='boss'){toast('พี่หน่อง: ขอบใจนะ เจอกันเสาร์นี้');return}
+ if(id==='boss'){toast(people.find(p=>p.id==='boss').name+': ขอบใจนะ');return}
  if(id==='mom')return openPhone();
+ const E=econ();$('#cquote').textContent=`"ค่าห้อง 4,032 ค่าน้ำไฟ 1,260 นะ${CF.gender==='m'?'พ่อหนุ่ม':'หนู'} เดือนนี้จะจ่ายแบบไหนดีล่ะ?"`;
  const g=$('#doorg');g.classList.remove('knock');void g.getBBox();g.classList.add('knock');
- setTimeout(()=>show($('#ovcard')),S.tips.card?250:900);}
+ setTimeout(()=>show($('#ovcard')),S.tips.card?250:900);S.tips.card=1}
 function openPhone(){if(S.answered.mom){toast('ไม่มีข้อความใหม่');return}show($('#ovphone'))}
 function closeAll(){['#ovcard','#ovphone'].forEach(s=>{const o=$(s);if(o.classList.contains('show'))hide(o)})}
-
-document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{
- S.answered.land=true;hide($('#ovcard'));
+$$('.ch').forEach(b=>b.onclick=()=>{S.answered.land=true;S.plan.bill=b.dataset.c;hide($('#ovcard'));
  if(b.dataset.c==='auto'){toast('ตั้งหักอัตโนมัติแล้ว · บิลจะตัดวันที่ 5 และ 20');setTimeout(()=>tip('auto','เกร็ดเรื่องเงิน','หักอัตโนมัติช่วยไม่ให้ลืมจ่าย แต่ถ้าเงินในบัญชีไม่พอวันตัด จะโดนค่าปรับ และเครดิตเสียได้',1380,520),700)}
  else{toast('จ่ายเองทีละบิล · อย่าลืมวันที่ 5 และ 20');setTimeout(()=>tip('manual','เกร็ดเรื่องเงิน','จ่ายเองทำให้เห็นเงินออกทุกบาท แต่ถ้าลืมจ่ายเกินกำหนด จะเสียค่าปรับและอาจกระทบเครดิต',1380,520),700)}
  render()});
 $('#later').onclick=()=>{hide($('#ovcard'));toast('เก็บไว้ในสมุดโน้ตแล้ว · ต้องตอบก่อนจบเดือน')};
-document.querySelectorAll('.rep').forEach(b=>b.onclick=()=>{
- const m=+b.dataset.m;S.answered.mom=true;S.cash-=m;S.left-=m;hide($('#ovphone'));render();
+$$('.rep').forEach(b=>b.onclick=()=>{const m=+b.dataset.m;S.answered.mom=true;S.mom=m;S.cash-=m;hide($('#ovphone'));render();
+ $('#mind').innerHTML=mindSVG(LOOKS[CF.look],m===0?'worry':'happy');
  if(m)pop('−'+fmt(m),980,90);else pop('แม่: ไม่เป็นไรลูก',900,90)});
 $('#phclose').onclick=()=>hide($('#ovphone'));
-$('#h-door').onclick=()=>open('land');
+$('#h-door').onclick=()=>people.some(p=>p.id==='land')?open('land'):toast('ไม่มีใครมาเคาะประตู');
 $('#h-phone').onclick=openPhone;
-$('#h-book').onclick=()=>toast('สมุดบัญชี: เงินเดือนเข้า +18,000 · จะเปิดอ่านได้ในเวอร์ชันเต็ม');
+$('#h-book').onclick=()=>toast(`สมุดบัญชี: ${CAREERS[CF.career].unit||'เงินเดือน'}เข้า +${fmt(incomeM())} · เปิดอ่านได้ในเวอร์ชันเต็ม`);
 $('#h-win').onclick=()=>toast('ข่าว: ไวรัสตัวใหม่ที่อู่ฮั่น คนเริ่มพูดถึงกันเยอะ');
-$('#h-pig').onclick=()=>toast('เป้าหมาย: เงินสำรอง 6 เดือน = 84,000 · เก็บได้ 12%');
+$('#h-pig').onclick=()=>{const E=econ();toast(`เป้าหมาย: เงินสำรอง 6 เดือน = ${fmt(6*(E.daily+E.bills))} บาท`)};
 $('#h-cal').onclick=$('#monthbtn').onclick=()=>monthView(false);
 $('#endbtn').onclick=()=>monthView(true);
 
+/* ---------- month transition ---------- */
 const MONTHS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const NOTE=['เงินเดือนแรก','วาเลนไทน์','?','สงกรานต์','?','ยื่นภาษี','?','?','?','?','?','โบนัส'];
+const SPOIL=['','','ตลาดหุ้นร่วงแรง','ล็อกดาวน์','เงินเยียวยา','?','?','ทองทำสถิติ','?','คนละครึ่ง','?','โควิดระลอก 2'];
 const POS=[[0,0],[228,0],[456,0],[684,0],[684,176],[684,352],[684,528],[456,528],[228,528],[0,528],[0,352],[0,176]];
 const ring=$('#ring');
-POS.forEach((p,i)=>{const t=document.createElement('div');t.className='tile';t.style.left=p[0]+'px';t.style.top=p[1]+'px';t.innerHTML=`<b>${MONTHS[i]}</b><span>${NOTE[i]}</span>`;ring.appendChild(t)});
+POS.forEach((p,i)=>{const t=document.createElement('div');t.className='tile';t.style.left=p[0]+'px';t.style.top=p[1]+'px';t.innerHTML=`<b>${MONTHS[i]}</b><span></span>`;ring.appendChild(t)});
 const tiles=[...ring.querySelectorAll('.tile')], token=$('#token');
 function place(i){token.style.left=(POS[i][0]+57)+'px';token.style.top=(POS[i][1]-56)+'px'}
 let advancing=false;
 function monthView(advance){
  const mt=$('#mt'),from=S.month-1,to=advance?S.month:S.month-1;advancing=advance;
- tiles.forEach((t,i)=>{t.classList.remove('in','past','now');if(i<to)t.classList.add('past');if(i===to)t.classList.add('now')});
+ tiles.forEach((t,i)=>{t.classList.remove('in','past','now');if(i<to)t.classList.add('past');if(i===to)t.classList.add('now');t.querySelector('span').textContent=CF.spoil&&CF.world==='real'&&SPOIL[i]?SPOIL[i]:NOTE[i]});
  place(from);$('#mname').textContent=['มกราคม','กุมภาพันธ์'][to]||'';
- $('#mcenter').firstElementChild.textContent=`เดือน ${to+1} จาก 12`;
+ $('#mcenter').firstElementChild.textContent=`เดือน ${to+1} จาก ${CF.months}`;
  $('#recap').style.display=advance?'flex':'none';
- document.querySelectorAll('.rc').forEach(r=>r.classList.remove('in'));
- if(advance){const saved=S.left;$('#r1').textContent='+'+fmt(saved);const pct=Math.min(100,12+Math.round(saved/840));$('#r3').textContent=`12% → ${pct}%`;S.goal=pct}
+ $$('.rc').forEach(r=>r.classList.remove('in'));
+ if(advance){const E=econ();S.cash+=E.left-E.inc+S.mom;S.dep+=E.save;
+  $('#r1').textContent=(E.left<0?'−':'+')+fmt(Math.abs(E.left));$('#r1s').textContent=E.left>=0?`เก็บได้ ${Math.round(E.left/Math.max(1,E.inc)*100)}% ของรายได้`:'ใช้เกินรายได้ ต้องดึงเงินเก็บ';
+  const g0=$('#goalpct').textContent;const g1=Math.min(100,Math.round((S.cash+S.dep)/(6*Math.max(E.daily+E.bills,1))*100));$('#r3').textContent=`${g0} → ${g1}%`;}
  show(mt);
  tiles.forEach((t,i)=>setTimeout(()=>t.classList.add('in'),120+i*45));
- if(advance){setTimeout(()=>place(to),900);document.querySelectorAll('.rc').forEach((r,i)=>setTimeout(()=>r.classList.add('in'),1400+i*260))}
+ if(advance){setTimeout(()=>place(to),900);$$('.rc').forEach((r,i)=>setTimeout(()=>r.classList.add('in'),1400+i*260))}
  mt.onclick=()=>{hide(mt);if(advancing){advancing=false;nextMonth()}};
 }
 function nextMonth(){
- S.month=2;$('#mlabel').textContent='กุมภาพันธ์ 2563 · เดือน 2/12';
- $('#calday')&&0;stage.classList.remove('firstmonth');
- $('#goalbar').style.width=S.goal+'%';$('#goalpct').textContent=S.goal+'%';
- people.splice(0,3,{id:'fr',name:'ต้น · เพื่อนสายเที่ยว',txt:'ชวนกินดินเนอร์วาเลนไทน์',col:'#FF8FA3',body:'#5B8BD8',hair:'#1A1426'});
- S.answered={};S.left=S.cash-14228;render();
+ S.month=2;$('#mlabel').textContent=`กุมภาพันธ์ 2563 · เดือน 2/${CF.months}`;stage.classList.remove('firstmonth');
+ people=[{id:'fr',name:'ต้น · เพื่อนสายเที่ยว',txt:'ชวนกินดินเนอร์วาเลนไทน์',col:'#FF8FA3',body:'#5B8BD8',hair:'#1A1426'}];
+ S.answered={};S.mom=0;S.cash+=incomeM();render();
  toast('ยินดีต้อนรับสู่เดือนกุมภาพันธ์ · เดโมจบตรงนี้');
 }
 addEventListener('keydown',e=>{
  if(e.key==='Escape'){closeAll();if($('#mt').classList.contains('show'))$('#mt').click()}
- if($('#ovcard').classList.contains('vis')){if(e.key==='1')document.querySelector('[data-c=auto]').click();if(e.key==='2')document.querySelector('[data-c=manual]').click()}
- if(e.key==='Enter'&&!$('#endbtn').disabled&&!document.querySelector('.ov.show')&&document.activeElement===document.body)$('#endbtn').click();
+ if($('#ovcard').classList.contains('vis')){if(e.key==='1')$('[data-c=auto]').click();if(e.key==='2')$('[data-c=manual]').click()}
+ if(e.key==='Enter'&&!$('#endbtn').disabled&&!document.querySelector('.ov.show')&&!stage.classList.contains('setup')&&document.activeElement===document.body)$('#endbtn').click();
 });
-render();
-setTimeout(()=>tip('start','ห้องของคุณ','เดือนนี้มี 2 เรื่องรอคุณอยู่ ใครมาหาดูได้ที่สมุดโน้ตด้านขวา ของในห้องกดได้ ลองเอาเมาส์ชี้ดู',1380,560,()=>setTimeout(()=>open('land'),500)),900);
+/* boot: cover screen */
+drawStart();stage.classList.add('cover');$('#mind').innerHTML=mindSVG(LOOKS[0],'happy');
+window.__G={CF,S,econ,beginLife,randomAll};
+}
+
 </script>
 </body>
 </html>
