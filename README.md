@@ -25,3 +25,4 @@ Game progress is saved in the browser (localStorage).
 - `docs/REVIEW_BOTS.md` — setup prompts for the AI review team
 - `AGENTS.md` — guide for AI agents + product backlog
 - `SOUL.md` — vision, tone and working rules
+- `bots/` — planning bot team (feasibility, tech & cost, BMC, backlog) → Product_Backlog.xlsx; start at `bots/AGENTS.md`
