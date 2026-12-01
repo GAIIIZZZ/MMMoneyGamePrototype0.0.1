@@ -202,6 +202,34 @@ input.num{width:130px}
 .tx-t tr.sum td{border-top:3px solid var(--ink);font-weight:600}
 .dd{display:flex;gap:8px;align-items:center;font-size:17px}
 .note{background:#FFF1D6;border:2px dashed #C9A86A;border-radius:12px;padding:10px 12px;font-size:17px;line-height:1.5}
+/* settings (always reachable) */
+#gear{position:absolute;right:30px;top:30px;width:70px;height:70px;border-radius:20px;border:3px solid #FFB54788;background:#1A1426E6;display:flex;align-items:center;justify-content:center;z-index:20;padding:0}
+#gear:hover{background:#2E2448}
+#top{right:120px}
+#set{z-index:30}
+#setbox{width:720px;background:var(--paper);border:5px solid var(--ink);border-radius:26px;box-shadow:14px 16px 0 #0d0819;padding:26px 30px;display:flex;flex-direction:column;gap:14px;transform:scale(.92);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.vis #setbox{transform:none}
+#setbox h2{margin:0;font:600 38px Mitr}
+.sg{border-top:3px dashed #D9C7A8;padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.sg h3{margin:0;font:500 22px Mitr;color:#6A5E78}
+.sr{display:flex;align-items:center;gap:14px;font-size:19px}
+.sr label{min-width:190px}
+.sr input[type=range]{flex:1;accent-color:#E5484D;height:26px}
+.sr input[type=checkbox]{width:24px;height:24px;accent-color:#E5484D}
+.sr output{font:600 19px Mitr;width:52px;text-align:right}
+.sbtns{display:flex;gap:12px;flex-wrap:wrap;border-top:3px dashed #D9C7A8;padding-top:14px}
+.sbtns button{font:600 21px Mitr;border:3px solid var(--ink);border-radius:14px;padding:10px 18px;background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+.sbtns .go{background:var(--amber)}
+.sbtns .danger{background:#FFD9CF}
+#confirm{display:none;background:#FFD9CF;border:3px solid var(--ink);border-radius:14px;padding:12px 16px;font-size:19px}
+#confirm.on{display:block}
+#stage.reduce *{animation:none!important;transition:none!important}
+/* globe */
+.globe-spin{animation:spin 14s linear infinite}
+.globe-spin.fast{animation-duration:6s}
+@keyframes spin{from{transform:translateX(0)}to{transform:translateX(-300px)}}
+#prevcard.globe{background:radial-gradient(circle at 50% 45%,#3D3060,#1A1430)}
+
 </style>
 </head>
 <body>
@@ -528,6 +556,24 @@ input.num{width:130px}
     </div>
   </div>
 </div>
+
+<button id="gear" aria-label="ตั้งค่า (Esc)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFB547" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+<div class="ov" id="set" role="dialog" aria-modal="true" aria-labelledby="seth">
+  <div id="setbox">
+    <h2 id="seth">ตั้งค่า</h2>
+    <div class="sg"><h3>เสียง <span style="font:400 16px Anuphan">(เดโมยังไม่มีเสียง ตั้งไว้ก่อนได้)</span></h3>
+      <div class="sr"><label for="vmus">เพลง</label><input type="range" id="vmus" min="0" max="100"><output id="omus"></output></div>
+      <div class="sr"><label for="vsfx">เสียงเอฟเฟกต์</label><input type="range" id="vsfx" min="0" max="100"><output id="osfx"></output></div>
+      <div class="sr"><input type="checkbox" id="vmute"><label for="vmute">ปิดเสียงทั้งหมด</label></div>
+    </div>
+    <div class="sg"><h3>การแสดงผลและตัวช่วย</h3>
+      <div class="sr"><input type="checkbox" id="vmotion"><label for="vmotion">ลดการเคลื่อนไหว (รถไฟ ไอน้ำ การ์ดพลิก)</label></div>
+      <div class="sr"><input type="checkbox" id="vtips"><label for="vtips">แสดง tip สอนเล่น</label></div>
+    </div>
+    <div id="confirm"><b style="font:600 21px Mitr">ออกจริงไหม?</b> ความคืบหน้าของชีวิตนี้จะหายทั้งหมด (เดโมยังไม่มีระบบบันทึก)<div class="sbtns" style="border:0;padding-top:10px"><button class="danger" id="cfyes">ออกเลย</button><button id="cfno">ไม่ออก</button></div></div>
+    <div class="sbtns"><button class="go" id="sresume">เล่นต่อ (Esc)</button><button id="srestart">เริ่มชีวิตใหม่</button><button class="danger" id="squit">ออกไปหน้าแรก</button></div>
+  </div>
+</div>
 </div>
 <script>
 {
@@ -622,6 +668,15 @@ function mindSVG(L,mood){
  <circle cx="518" cy="546" r="7" fill="#F49A8C" opacity=".6"/><circle cx="572" cy="546" r="7" fill="#F49A8C" opacity=".6"/>
  <path d="${mouth}" fill="none" stroke="#1A1426" stroke-width="3.5" stroke-linecap="round"/>`;
 }
+function globeSVG(world){const real=world==='real';
+ const land=real?`<path d="M18 92 q22 -30 52 -18 q18 14 4 40 q-20 10 -16 36 q14 30 2 62 q-10 22 -24 6 q-6 -38 -22 -58 q-10 -40 4 -68Z" fill="#7FC77A"/><path d="M128 78 q26 -14 44 4 q6 18 -12 26 q24 20 20 58 q-8 40 -30 52 q-16 -30 -22 -66 q-14 -20 0 -74Z" fill="#D9B76A"/><path d="M178 70 q60 -24 104 6 q14 24 -12 44 q-30 6 -36 30 q-14 20 -34 8 q-14 -20 -28 -30 q-20 -30 6 -58Z" fill="#7FC77A"/><path d="M246 214 q24 -10 40 6 q2 18 -18 22 q-22 -2 -22 -28Z" fill="#D9B76A"/><g transform="translate(222 150)"><circle r="9" fill="#FFB547" stroke="#1A1426" stroke-width="3"/><text y="-14" text-anchor="middle" font-family="Mitr" font-size="15" font-weight="600" fill="#FFF4E2" stroke="#1A1426" stroke-width="3" paint-order="stroke">ไทย</text></g>`
+  :`<path d="M30 90 q30 -26 60 0 q10 30 -18 40 q-30 6 -42 -40Z" fill="#FF8FA3"/><path d="M120 150 q40 -30 80 6 q20 40 -20 60 q-50 10 -60 -66Z" fill="#FFE066"/><circle cx="240" cy="96" r="26" fill="#7EE0C3"/><circle cx="268" cy="214" r="18" fill="#FF8FA3"/><path d="M60 220 q30 -14 46 10 q-4 30 -46 -10Z" fill="#B7E4C7"/><path d="M196 250 l14 -28 l14 28Z" fill="#FFF4E2"/>`;
+ return `<defs><clipPath id="gclip"><circle cx="165" cy="175" r="130"/></clipPath><radialGradient id="gsh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0d0819" stop-opacity=".55"/></radialGradient></defs>
+ <circle cx="165" cy="175" r="150" fill="${real?'#5B8BD855':'#B48CFF55'}"/>
+ <circle cx="165" cy="175" r="130" fill="${real?'#3A6EA5':'#6B4BFF'}"/>
+ <g clip-path="url(#gclip)"><g class="globe-spin" id="gspin">${land}<g transform="translate(300 0)">${land}</g></g></g>
+ <circle cx="165" cy="175" r="130" fill="url(#gsh)" stroke="#1A1426" stroke-width="5"/>
+ <text x="165" y="352" text-anchor="middle" font-family="Mitr" font-size="24" font-weight="600" fill="#FFF4E2">${real?'โลกจริง 2563-2565':'โลกสมมติ'}</text>`}
 const prevBg=`<rect x="380" y="400" width="330" height="380" fill="#F3C9A7"/><rect x="380" y="690" width="330" height="90" fill="#B97A55"/><path d="M380 690h330" stroke="#9A6143" stroke-width="5"/><rect x="620" y="440" width="80" height="250" rx="5" fill="#9A6143" stroke="#1A1426" stroke-width="4"/><circle cx="688" cy="570" r="6" fill="#FFB547" stroke="#1A1426" stroke-width="3"/>`;
 
 /* ---------- creation state ---------- */
@@ -639,7 +694,10 @@ function idcard(){const c=CAREERS[CF.career];
  return `<b>${esc(CF.name)}</b>${CF.age} ปี · ${c.n} · ${RELS[CF.rel]}<br>ฐานะทางบ้าน${WEALTH[CF.wealth][0]}<br>${c.unit||'รายได้'} ${fmt(CF.income)} / เดือน<br><span style="color:#6A5E78">${CF.habits.map(h=>HABITS[h][0]).join(' · ')||'ยังไม่เลือกนิสัย'}</span>`}
 function renderSetup(){fixCF();
  $$('.stp').forEach(e=>{const i=+e.dataset.s;e.className='stp'+(i===step?' on':i<step?' done':'')});
- $('#prevsvg').innerHTML=prevBg+mindSVG(LOOKS[CF.look],'happy');$('#idcard').innerHTML=idcard();
+ const pv=$('#prevsvg'),pc=$('#prevcard');
+ if(step===0){pc.classList.add('globe');pv.setAttribute('viewBox','0 0 330 380');pv.innerHTML=globeSVG(CF.world);
+  $('#idcard').innerHTML=`<b>${CF.world==='real'?'โลกจริง':'โลกสมมติ'}</b>เล่น ${CF.months} เดือน<br>${CF.world==='real'?'เหตุการณ์และราคาตามที่เกิดขึ้นจริง':'ราคาสุ่ม ไม่รู้อนาคตล่วงหน้า'}<br><span style="color:#6A5E78">ตัวช่วย: ${CF.hints?'ลูกศรบอกผล':'ไม่มีลูกศร'}${CF.spoil?' · สปอยล์ปฏิทิน':''}</span>`}
+ else{pc.classList.remove('globe');pv.setAttribute('viewBox','380 400 330 380');pv.innerHTML=prevBg+mindSVG(LOOKS[CF.look],'happy');$('#idcard').innerHTML=idcard()}
  $('#back').style.visibility=step?'visible':'hidden';$('#next').textContent=step===2?'เริ่มใช้ชีวิต':'ต่อไป';
  $('#rndall').style.visibility=step===1?'visible':'hidden';
  const f=$('#form');$('#hint2').innerHTML='';
@@ -676,10 +734,10 @@ function renderSetup(){fixCF();
   setTimeout(()=>$$('.sc').forEach((e,i)=>setTimeout(()=>e.classList.add('in'),i*220)),30);
   $('#reroll').onclick=()=>{if(!CF.rerolls)return;CF.rerolls--;drawStart();renderSetup()};
  }
- $$('#form [data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;let v=b.dataset.v;if(['months','look','lv'].includes(k))v=+v;CF[k]=v;
+ $$('#form [data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;let v=b.dataset.v;if(k==='world')setTimeout(()=>{const s=$('#gspin');if(s){s.classList.add('fast');setTimeout(()=>s.classList.remove('fast'),1200)}},0);if(['months','look','lv'].includes(k))v=+v;CF[k]=v;
   if(k==='career'||k==='lv'){const c=CAREERS[CF.career];if(k==='career')CF.lv=0;const l=c.lv[CF.lv];CF.income=k==='career'?c.def:Math.round((l[1]+l[2])/2/500)*500}
   if(k==='gender'&&!NAMES.f.concat(NAMES.m,NAMES.x).includes(CF.name)){}renderSetup()});
- $$('#form [data-c]').forEach(b=>b.onchange=()=>CF[b.dataset.c]=b.checked);
+ $$('#form [data-c]').forEach(b=>b.onchange=()=>{CF[b.dataset.c]=b.checked;renderSetup()});
  $$('#form [data-r]').forEach(b=>b.onclick=()=>{const r=b.dataset.r;
   if(r==='name')CF.name=rnd(NAMES[CF.gender]);if(r==='age')CF.age=12+Math.floor(Math.random()*49);
   if(r==='career'){CF.career=rnd(Object.keys(CAREERS).filter(okCareer));CF.lv=0;CF.income=CAREERS[CF.career].def}
@@ -729,7 +787,7 @@ function show(ov){ov.classList.add('show');requestAnimationFrame(()=>requestAnim
 function hide(ov){ov.classList.remove('vis');setTimeout(()=>ov.classList.remove('show'),300)}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 function pop(t,x,y){const e=document.createElement('div');e.className='pop';e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';stage.appendChild(e);setTimeout(()=>e.remove(),1400)}
-function tip(id,h,b,x,y,then){if(S.tips[id]){then&&then();return}S.tips[id]=1;const t=$('#tip');$('#tiph').textContent=h;$('#tipb').textContent=b;t.style.left=x+'px';t.style.top=y+'px';t.style.display='block';$('#tipok').focus();$('#tipok').onclick=()=>{t.style.display='none';then&&then()}}
+function tip(id,h,b,x,y,then){if(S.tips[id]||!SET.tips){then&&then();return}S.tips[id]=1;const t=$('#tip');$('#tiph').textContent=h;$('#tipb').textContent=b;t.style.left=x+'px';t.style.top=y+'px';t.style.display='block';$('#tipok').focus();$('#tipok').onclick=()=>{t.style.display='none';then&&then()}}
 
 let tab='who';
 function render(){
@@ -852,15 +910,41 @@ function nextMonth(){
  toast('ยินดีต้อนรับสู่เดือนกุมภาพันธ์ · มีเพื่อนมาหา 1 คน');
 }
 addEventListener('keydown',e=>{
- if(e.key==='Escape'){closeAll();if($('#mt').classList.contains('show'))$('#mt').click()}
+ if(e.key==='Escape'){if($('#set').classList.contains('show')){closeSet();return}
+  const busy=document.querySelector('.ov.show');if(busy){closeAll();if($('#mt').classList.contains('show'))$('#mt').click();return}
+  if(!stage.classList.contains('cover'))openSet();return}
+ if($('#set').classList.contains('show'))return;
  if($('#ovcard').classList.contains('vis')){const b=$(`#chlist .ch[data-i="${+e.key-1}"]`);if(b)b.click()}
  if(e.key==='Enter'&&!$('#endbtn').disabled&&!document.querySelector('.ov.show')&&!stage.classList.contains('setup')&&document.activeElement===document.body)$('#endbtn').click();
 });
 function demoEnd(){const t=$('#tip');$('#tiph').textContent='จบเดโมแล้ว ขอบคุณที่ลองเล่น';
  $('#tipb').textContent=`${CF.name} ผ่านมา 2 เดือน เงินสด ${fmt(S.cash)} บาท · เงินฝาก ${fmt(S.dep)} บาท ในเกมเต็มจะเล่นต่อจนครบ ${CF.months} เดือน แล้วจบด้วยหน้าสรุปบุคลิกการเงิน`;
  t.style.left='745px';t.style.top='380px';t.style.display='block';$('#tipok').textContent='เริ่มใหม่';$('#tipok').focus();$('#tipok').onclick=()=>location.reload()}
+
+/* ---------- settings (always reachable) ---------- */
+const SET={mus:70,sfx:80,mute:false,motion:false,tips:true};
+try{Object.assign(SET,JSON.parse(localStorage.getItem('cngp-set')||'{}'))}catch(e){}
+function saveSet(){try{localStorage.setItem('cngp-set',JSON.stringify(SET))}catch(e){}stage.classList.toggle('reduce',SET.motion)}
+let pending=null;
+function openSet(){$('#vmus').value=SET.mus;$('#omus').textContent=SET.mus;$('#vsfx').value=SET.sfx;$('#osfx').textContent=SET.sfx;$('#vmute').checked=SET.mute;$('#vmotion').checked=SET.motion;$('#vtips').checked=SET.tips;
+ $('#confirm').classList.remove('on');const cover=stage.classList.contains('cover');$('#squit').style.display=cover?'none':'';$('#srestart').style.display=cover?'none':'';show($('#set'))}
+function closeSet(){hide($('#set'))}
+$('#gear').onclick=()=>$('#set').classList.contains('show')?closeSet():openSet();
+$('#vmus').oninput=e=>{SET.mus=+e.target.value;$('#omus').textContent=SET.mus;saveSet()};
+$('#vsfx').oninput=e=>{SET.sfx=+e.target.value;$('#osfx').textContent=SET.sfx;saveSet()};
+$('#vmute').onchange=e=>{SET.mute=e.target.checked;saveSet()};
+$('#vmotion').onchange=e=>{SET.motion=e.target.checked;saveSet()};
+$('#vtips').onchange=e=>{SET.tips=e.target.checked;saveSet()};
+$('#sresume').onclick=closeSet;
+$('#squit').onclick=()=>{pending='quit';$('#confirm').classList.add('on');$('#cfno').focus()};
+$('#srestart').onclick=()=>{pending='restart';$('#confirm').classList.add('on');$('#cfno').focus()};
+$('#cfno').onclick=()=>$('#confirm').classList.remove('on');
+$('#cfyes').onclick=()=>{try{sessionStorage.setItem('cngp-go',pending==='restart'?'setup':'')}catch(e){}location.reload()};
+saveSet();
 /* boot: cover screen */
 drawStart();stage.classList.add('cover');$('#mind').innerHTML=mindSVG(LOOKS[0],'happy');
+let go='';try{go=sessionStorage.getItem('cngp-go')||'';sessionStorage.removeItem('cngp-go')}catch(e){}
+if(go==='setup')$('#newlife').click();
 window.__G={CF,S,econ,beginLife,randomAll};
 }
 
